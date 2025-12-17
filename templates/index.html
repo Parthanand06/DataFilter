@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table View</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Oracle Table Data</h2>
+
+<table id="data-table">
+    <thead></thead>
+    <tbody></tbody>
+</table>
+
+<script>
+fetch("/data")
+  .then(response => response.json())
+  .then(data => {
+      if (data.length === 0) return;
+
+      const table = document.getElementById("data-table");
+      const thead = table.querySelector("thead");
+      const tbody = table.querySelector("tbody");
+
+      // Create header
+      const headerRow = document.createElement("tr");
+      Object.keys(data[0]).forEach(col => {
+          const th = document.createElement("th");
+          th.textContent = col;
+          headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+
+      // Create rows
+      data.forEach(row => {
+          const tr = document.createElement("tr");
+          Object.values(row).forEach(val => {
+              const td = document.createElement("td");
+              td.textContent = val === null ? "" : val;
+              tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+      });
+  });
+</script>
+
+</body>
+</html>
